@@ -1,0 +1,97 @@
+{
+  "dateLabel": "Dec 7, 2026",
+  "subject": "ClaudeMod: Christmas Banner, MarginCue & Master",
+  "preheader": "Plus Shark Skills, Claufari (Safari MCP), Git Counts & fast-anything.",
+  "intro": "The sharpest new Claude Code mods, plugins, and MCPs from this week — all open source and verified.",
+  "signOff": "Hit reply if you shipped a mod this week or want something featured next Monday — I read every reply.",
+  "spotlight": {
+    "sectionLabel": "This Week's Community Spotlight",
+    "name": "Christmas Banner",
+    "slug": "christmas-banner",
+    "author": "@BramVerstappenDFL",
+    "imageUrl": "https://raw.githubusercontent.com/BramVerstappenDFL/claude-christmas-hat/HEAD/media/demo.gif",
+    "imageAlt": "Christmas Banner mod: pixel-art Claude in a Santa hat beside a twinkling tree and blinking garland above the Claude Code prompt",
+    "summary": "A pixel-art Claude wearing a Santa hat beside a twinkling tree, blinking garland, and live countdown to Christmas right above your prompt. It switches itself on December 1st and off again in January, so you can leave it installed all year.",
+    "installCommands": [
+      "claude plugin marketplace add BramVerstappenDFL/claude-christmas-hat",
+      "claude plugin install december-hat@claude-christmas-hat"
+    ]
+  },
+  "topPicks": [
+    {
+      "name": "MarginCue",
+      "slug": "margincue",
+      "stars": "58★",
+      "author": "@fus3r",
+      "badge": null,
+      "summary": "Previews how Claude Code will interpret your prompt before it starts, links referenced symbols to your code, and turns open choices into inline controls.",
+      "installCommands": [
+        "claude plugin marketplace add fus3r/margincue",
+        "claude plugin install margincue@margincue"
+      ]
+    },
+    {
+      "name": "Master",
+      "slug": "master-claude-code-multi-agent-orchestrator",
+      "stars": null,
+      "author": "@darshit001",
+      "badge": "Community submission",
+      "summary": "/master <task> plans work, routes named subagents across Opus, Sonnet, and Haiku by complexity, dispatches a dedicated code-reviewer on P1 tasks, and shows live per-agent USD cost in a side pane.",
+      "installCommands": [
+        "claude plugin marketplace add darshit001/claude-master-mod",
+        "claude plugin install master@master-local"
+      ]
+    },
+    {
+      "name": "Shark Skills",
+      "slug": "shark-skills",
+      "stars": "49★",
+      "author": "@tusharsrivastava",
+      "badge": "Community submission",
+      "summary": "Runs a session like an engineering team with operator routing, a real breakpoint debugger agent, secret-file guard hooks, and eval attestations.",
+      "installCommands": [
+        "claude plugin marketplace add tusharsrivastava/shark-skills",
+        "claude plugin install shark@shark-skills"
+      ]
+    }
+  ],
+  "communityQueue": [
+    {
+      "items": [
+        { "name": "Claufari", "slug": "claufari" }
+      ],
+      "author": "@StopBanning",
+      "summary": "Local MCP server + Safari extension letting Claude use your signed-in Safari with per-site click approval."
+    },
+    {
+      "items": [
+        { "name": "MIT Axiomatic Matrix", "slug": "mit-axiomatic-matrix" },
+        { "name": "Handoff Work", "slug": "handoff-work" }
+      ],
+      "author": "@rolottr",
+      "summary": "A Design Matrix side pane flagging dependency cycles by file:line, plus 1-key context handoff that auto-preps at 70% full."
+    },
+    {
+      "items": [
+        { "name": "Git Counts", "slug": "git-counts" }
+      ],
+      "author": "@casoslab",
+      "summary": "Above-prompt status band tracking uncommitted and unpushed git repos with a preview-before-send tidy-up button."
+    }
+  ],
+  "ecosystemBreakouts": [
+    {
+      "name": "fast-anything",
+      "slug": "fast-anything",
+      "stars": "6.9k★",
+      "summary": "Profile your app and port just the slow 5% hot functions to Rust or C, then verify identical behavior."
+    },
+    {
+      "name": "safe-anything",
+      "slug": "safe-anything",
+      "stars": "1k★",
+      "summary": "Fast Rust security reviewer (110 rules across 9 languages) shipped as a Claude Code plugin and MCP server."
+    }
+  ],
+  "totalListings": 443
+}
