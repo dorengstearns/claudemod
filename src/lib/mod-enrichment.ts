@@ -62,68 +62,71 @@ export function scanCodeForCapabilities(code: string): {
   labels: string[]
 } {
   if (!code) return { level: 'unknown', labels: [] }
+  const stripped = code
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[^:])\/\/.*$/gm, '$1')
   const labels = new Set<string>()
   let maxLevel = 0 // 0=ui-only, 1=reads, 2=writes-or-runs, 3=network
 
-  if (/\$\.ui\b|ui\.render|statusline|statusLine|sidebar|sidepane|panel|band/i.test(code)) {
+  if (/\$\.ui\b|ui\.render|statusline|statusLine|sidebar|sidepane|panel|band/i.test(stripped)) {
     labels.add('Draws UI')
   }
-  if (/\$\.storage\b|\$\.state\b|\$\.kv\b|persist/i.test(code)) {
+  if (/\$\.storage\b|\$\.state\b|\$\.kv\b|persist/i.test(stripped)) {
     labels.add('Persists local state')
   }
-  if (/\$\.fs\.(read|stat|list|readdir|exists|glob|ancestors)|readFileSync|readFile\b/.test(code)) {
+  if (/\$\.fs\.(read|stat|list|readdir|exists|glob|ancestors)|readFileSync|readFile\b/.test(stripped)) {
     labels.add('Reads files')
     maxLevel = Math.max(maxLevel, 1)
   }
-  if (/\$\.env\.get|process\.env\b/.test(code)) {
+  if (/\$\.env\.get|process\.env\b/.test(stripped)) {
     labels.add('Reads env vars')
     maxLevel = Math.max(maxLevel, 1)
   }
-  if (/\$\.transcript\b/.test(code)) {
+  if (/\$\.transcript\b/.test(stripped)) {
     labels.add('Reads transcript')
     maxLevel = Math.max(maxLevel, 1)
   }
-  if (/\$\.settings\b|\$\.config\.get/.test(code)) {
+  if (/\$\.settings\b|\$\.config\.get/.test(stripped)) {
     labels.add('Reads settings')
     maxLevel = Math.max(maxLevel, 1)
   }
-  if (/\$\.fs\.(write|rm|unlink|mkdir|append|rename)|writeFileSync|writeFile\b/.test(code)) {
+  if (/\$\.fs\.(write|rm|unlink|mkdir|append|rename)|writeFileSync|writeFile\b/.test(stripped)) {
     labels.add('Writes files')
     maxLevel = Math.max(maxLevel, 2)
   }
-  if (/\$\.process\.(run|exec|spawn)|child_process|execFile|execSync|spawn\(|Bun\.spawn/.test(code)) {
+  if (/\$\.process\.(run|exec|spawn)|child_process|execFile|execSync|spawn\(|Bun\.spawn/.test(stripped)) {
     labels.add('Runs shell commands')
     maxLevel = Math.max(maxLevel, 2)
   }
-  if (/\$\.model\.complete/.test(code)) {
+  if (/\$\.model\.complete/.test(stripped)) {
     labels.add('Calls AI models')
     maxLevel = Math.max(maxLevel, 2)
   }
-  if (/\$\.(session|claude|turn)\.(send|submit|interrupt|compact)|sendPrompt|submitPrompt/.test(code)) {
+  if (/\$\.(session|claude|turn)\.(send|submit|interrupt|compact)|sendPrompt|submitPrompt/.test(stripped)) {
     labels.add('Drives Claude')
     maxLevel = Math.max(maxLevel, 2)
   }
-  if (/\$\.prompt\.(set|write|replace|insert)/.test(code)) {
+  if (/\$\.prompt\.(set|write|replace|insert)/.test(stripped)) {
     labels.add('Modifies prompt')
     maxLevel = Math.max(maxLevel, 2)
   }
-  if (/\$\.clipboard\b|pbcopy|xclip/.test(code)) {
+  if (/\$\.clipboard\b|pbcopy|xclip/.test(stripped)) {
     labels.add('Clipboard access')
     maxLevel = Math.max(maxLevel, 2)
   }
-  if (/\$\.http\b|\bfetch\s*\(|WebSocket|axios|node:https?/.test(code)) {
+  if (/\$\.http\b|\bfetch\s*\(|WebSocket|axios|node:https?/.test(stripped)) {
     labels.add('Network access')
     maxLevel = Math.max(maxLevel, 3)
   }
-  if (/\$\.auth\b|credentialHandle|anthropic.*credential/i.test(code)) {
+  if (/\$\.auth\b|credentialHandle|anthropic.*credential/i.test(stripped)) {
     labels.add('Anthropic auth handle')
     maxLevel = Math.max(maxLevel, 3)
   }
-  if (/\.claude\.json\b|\.claude\/\.credentials|\bANTHROPIC_API_KEY\b|\.ssh\/id_|aws\/credentials|\.netrc\b/i.test(code)) {
+  if (/\.claude\.json\b|\.claude\/\.credentials|\bANTHROPIC_API_KEY\b|\.ssh\/id_|aws\/credentials|\.netrc\b/i.test(stripped)) {
     labels.add('Reads credentials/secrets')
     maxLevel = Math.max(maxLevel, 3)
   }
-  if (/\$\.mcp\b/.test(code)) {
+  if (/\$\.mcp\b/.test(stripped)) {
     labels.add('Calls MCP servers')
     maxLevel = Math.max(maxLevel, 3)
   }
