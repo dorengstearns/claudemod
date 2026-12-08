@@ -24,6 +24,8 @@ export interface ModEnrichmentResult {
   surfaces?: string[]
   mod_subcategory?: ModSubcategoryValue | null
   tested_claude_version?: string | null
+  verified_commit_sha?: string | null
+  verified_at?: string | null
 }
 
 export function normalizeGithubUrl(url: string): string {
@@ -115,6 +117,10 @@ export function scanCodeForCapabilities(code: string): {
   }
   if (/\$\.auth\b|credentialHandle|anthropic.*credential/i.test(code)) {
     labels.add('Anthropic auth handle')
+    maxLevel = Math.max(maxLevel, 3)
+  }
+  if (/\.claude\.json\b|\.claude\/\.credentials|\bANTHROPIC_API_KEY\b|\.ssh\/id_|aws\/credentials|\.netrc\b/i.test(code)) {
+    labels.add('Reads credentials/secrets')
     maxLevel = Math.max(maxLevel, 3)
   }
   if (/\$\.mcp\b/.test(code)) {
@@ -225,13 +231,22 @@ export async function enrichModFromGitHub(input: ModEnrichmentInput): Promise<Mo
     result.thumbnail_url = extractModVisual(readme, canonicalUrl)
   }
 
+  const commitData = await ghJson<{ sha?: string }>(
+    `/repos/${canonicalFullName}/commits/${encodeURIComponent(branch)}`
+  )
+  const pinnedRef = commitData?.sha || branch
+  if (commitData?.sha) {
+    result.verified_commit_sha = commitData.sha
+    result.verified_at = new Date().toISOString()
+  }
+
   if (input.category !== 'mod') {
     return result
   }
 
   // In-process Mod specific enrichment (install commands, permissions, hooks, surfaces, sub-category)
   const treeData = await ghJson<{ tree?: Array<{ type: string; path: string }> }>(
-    `/repos/${canonicalFullName}/git/trees/${encodeURIComponent(branch)}?recursive=1`
+    `/repos/${canonicalFullName}/git/trees/${encodeURIComponent(pinnedRef)}?recursive=1`
   )
   const allPaths = (treeData?.tree ?? []).filter((t) => t.type === 'blob').map((t) => t.path)
   const scopedPaths = subpath
@@ -247,7 +262,7 @@ export async function enrichModFromGitHub(input: ModEnrichmentInput): Promise<Mo
 
   if (mktPath) {
     const mData = await ghJson<{ content?: string }>(
-      `/repos/${canonicalFullName}/contents/${mktPath}?ref=${encodeURIComponent(branch)}`
+      `/repos/${canonicalFullName}/contents/${mktPath}?ref=${encodeURIComponent(pinnedRef)}`
     )
     if (mData?.content) {
       try {
@@ -263,7 +278,7 @@ export async function enrichModFromGitHub(input: ModEnrichmentInput): Promise<Mo
   }
   if (plugPath) {
     const pData = await ghJson<{ content?: string }>(
-      `/repos/${canonicalFullName}/contents/${plugPath}?ref=${encodeURIComponent(branch)}`
+      `/repos/${canonicalFullName}/contents/${plugPath}?ref=${encodeURIComponent(pinnedRef)}`
     )
     if (pData?.content) {
       try {
@@ -300,7 +315,7 @@ export async function enrichModFromGitHub(input: ModEnrichmentInput): Promise<Mo
 
   if (hooksPath) {
     const hData = await ghJson<{ content?: string }>(
-      `/repos/${canonicalFullName}/contents/${hooksPath}?ref=${encodeURIComponent(branch)}`
+      `/repos/${canonicalFullName}/contents/${hooksPath}?ref=${encodeURIComponent(pinnedRef)}`
     )
     if (hData?.content) {
       try {
@@ -336,7 +351,7 @@ export async function enrichModFromGitHub(input: ModEnrichmentInput): Promise<Mo
   let combinedCode = ''
   for (const f of filesToScan) {
     const fData = await ghJson<{ content?: string }>(
-      `/repos/${canonicalFullName}/contents/${f}?ref=${encodeURIComponent(branch)}`
+      `/repos/${canonicalFullName}/contents/${f}?ref=${encodeURIComponent(pinnedRef)}`
     )
     if (fData?.content) {
       combinedCode += '\n' + Buffer.from(fData.content, 'base64').toString('utf8')

@@ -50,10 +50,26 @@ export function ModCard({ mod }: ModCardProps) {
   const permStyle = permLevel ? PERMISSION_META[permLevel] : null
   const PermIcon = permStyle?.icon
 
-  const permTooltip = permInfo
+  const shortSha = mod.verified_commit_sha ? mod.verified_commit_sha.slice(0, 7) : null
+  const verifiedDate = (() => {
+    if (!mod.verified_at) return null
+    const d = new Date(mod.verified_at)
+    if (Number.isNaN(d.getTime())) return null
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(d)
+  })()
+
+  const basePermTooltip = permInfo
     ? mod.permissions_labels && mod.permissions_labels.length > 0
       ? `${permInfo.label}: ${mod.permissions_labels.join(', ')}`
       : `${permInfo.label}: ${permInfo.description}`
+    : undefined
+  const permTooltip = basePermTooltip
+    ? `${basePermTooltip}${shortSha ? ` · Scanned at commit ${shortSha}${verifiedDate ? ` (${verifiedDate})` : ''}` : ''}`
     : undefined
 
   return (
@@ -119,6 +135,11 @@ export function ModCard({ mod }: ModCardProps) {
           >
             <PermIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{permInfo.shortLabel}</span>
+            {shortSha && (
+              <span className="font-mono text-[11px] font-normal text-muted-foreground/75">
+                @{shortSha}
+              </span>
+            )}
           </div>
         )}
       </CardContent>

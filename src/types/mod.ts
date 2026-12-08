@@ -27,6 +27,8 @@ export interface Mod {
   tested_claude_version?: string | null
   license?: string | null
   repo_subpath?: string | null
+  verified_commit_sha?: string | null
+  verified_at?: string | null
   created_at: string
   updated_at?: string
 }

@@ -139,6 +139,21 @@ export default async function ModPage({ params }: ModPageProps) {
     ],
   }
 
+  const repoMatch = mod.github_url.match(/^(https:\/\/github\.com\/[^/]+\/[^/#?]+)/i)
+  const baseRepoUrl = repoMatch ? repoMatch[1].replace(/\.git$/i, '') : null
+  const shortVerifiedSha = mod.verified_commit_sha ? mod.verified_commit_sha.slice(0, 7) : null
+  const verifiedDateFormatted = (() => {
+    if (!mod.verified_at) return null
+    const d = new Date(mod.verified_at)
+    if (Number.isNaN(d.getTime())) return null
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(d)
+  })()
+
   const PermissionsCard = hasPermissionPanel ? (
     <div className="rounded-xl border border-border/70 bg-card p-4 space-y-3 shadow-xs">
       <div className="flex items-center justify-between gap-2">
@@ -146,7 +161,13 @@ export default async function ModPage({ params }: ModPageProps) {
           <Shield className="h-3.5 w-3.5 text-primary" />
           Access &amp; Permissions
         </span>
-        <PermissionPill level={mod.permissions_level} labels={mod.permissions_labels} compact />
+        <PermissionPill
+          level={mod.permissions_level}
+          labels={mod.permissions_labels}
+          verifiedCommitSha={mod.verified_commit_sha}
+          verifiedAt={mod.verified_at}
+          compact
+        />
       </div>
 
       {permissionConfig && (
@@ -168,7 +189,39 @@ export default async function ModPage({ params }: ModPageProps) {
         </div>
       )}
 
-      <p className="text-[11px] text-muted-foreground pt-1 border-t border-border/50">
+      {mod.verified_commit_sha && baseRepoUrl && (
+        <div className="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-border/50 text-[11px] text-muted-foreground">
+          <span>
+            Scanned at{' '}
+            <a
+              href={`${baseRepoUrl}/commit/${mod.verified_commit_sha}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-foreground hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-2"
+            >
+              {shortVerifiedSha}
+            </a>
+            {verifiedDateFormatted ? ` (${verifiedDateFormatted})` : ''}
+          </span>
+          <a
+            href={`${baseRepoUrl}/compare/${mod.verified_commit_sha}...HEAD`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400 hover:underline shrink-0"
+          >
+            Diff since scan
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
+      )}
+
+      <p
+        className={
+          mod.verified_commit_sha && baseRepoUrl
+            ? 'text-[11px] text-muted-foreground'
+            : 'text-[11px] text-muted-foreground pt-1 border-t border-border/50'
+        }
+      >
         Statically scanned from hooks &amp; source.{' '}
         <Link href="/install" prefetch={false} className="underline underline-offset-2 hover:text-foreground">
           Learn how to audit

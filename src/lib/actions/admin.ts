@@ -70,6 +70,8 @@ export async function approveMod(id: string, options?: { sendEmail?: boolean }) 
       ...(meta.surfaces !== undefined ? { surfaces: meta.surfaces } : {}),
       ...(meta.mod_subcategory !== undefined ? { mod_subcategory: meta.mod_subcategory } : {}),
       ...(meta.tested_claude_version !== undefined ? { tested_claude_version: meta.tested_claude_version } : {}),
+      ...(meta.verified_commit_sha !== undefined ? { verified_commit_sha: meta.verified_commit_sha } : {}),
+      ...(meta.verified_at !== undefined ? { verified_at: meta.verified_at } : {}),
     }
   } catch (err) {
     console.warn('approveMod enrichment failed (approving anyway):', err)
