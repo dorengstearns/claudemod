@@ -1,0 +1,110 @@
+{
+  "dateLabel": "Dec 14, 2026",
+  "subject": "ClaudeMod: SpeakIt, Just Add Z & Claude Wrapped",
+  "preheader": "Plus Lip Dictation, Atlas (821★), Icon Design (780★) & Latentis.",
+  "intro": "The sharpest new Claude Code mods, plugins, and skills from this week — all open source and commit-verified.",
+  "signOff": "Hit reply if you shipped a mod this week or want something featured next Monday — I read every reply.",
+  "moreModsLabel": "More Mods Worth Installing",
+  "spotlight": {
+    "sectionLabel": "This Week's Community Spotlight",
+    "name": "SpeakIt",
+    "slug": "speakit",
+    "author": "@cesarnml",
+    "imageUrl": "https://raw.githubusercontent.com/cesarnml/speakit/main/brand/social/linkedin-player.png",
+    "imageAlt": "SpeakIt player above the Claude Code prompt with play, pause, 10-second skip, progress bar, and speed controls",
+    "summary": "Reads every Claude Code reply aloud the moment it finishes — complete with an inline player bar above your prompt and a developer pronunciation pass so .gitignore, SQLite, camelCase, and stderr sound the way engineers actually say them.",
+    "installCommands": [
+      "claude plugin marketplace add cesarnml/speakit",
+      "claude plugin install speakit@speakit"
+    ]
+  },
+  "topPicks": [
+    {
+      "name": "Just Add Z",
+      "slug": "just-add-z",
+      "stars": "244★",
+      "author": "@lurkar",
+      "badge": null,
+      "summary": "A live 3D studio pane Claude drives directly from chat: generate models from images, rig bones, author animations, preview shaders, and export game-ready assets — no Blender needed.",
+      "installCommands": [
+        "claude plugin marketplace add lurkar/just-add-z",
+        "claude plugin install just-add-z@just-add-z"
+      ]
+    },
+    {
+      "name": "Lip Dictation",
+      "slug": "lip-dictation",
+      "stars": "53★",
+      "author": "@batanus",
+      "badge": null,
+      "summary": "Silent dictation for open offices and late nights: mouth English words at your webcam and a local lip-reading model types them straight into the prompt (pairs nicely with SpeakIt for a full hands-free loop).",
+      "installCommands": [
+        "claude plugin marketplace add batanus/lip-dictation",
+        "claude plugin install lip-dictation@lip-dictation"
+      ]
+    },
+    {
+      "name": "Claude Wrapped",
+      "slug": "claude-wrapped",
+      "stars": null,
+      "author": "@musfaa",
+      "badge": "Year in review",
+      "summary": "Spotify Wrapped for your Claude Code year: renders an interactive breakdown of your 2026 tokens, favorite models, top repositories, and longest coding streaks right inside Claude Code.",
+      "installCommands": [
+        "claude plugin marketplace add musfaa/claudewrapped",
+        "claude plugin install claudewrapped@claudewrapped"
+      ]
+    }
+  ],
+  "communityQueue": [
+    {
+      "items": [
+        { "name": "Latentis", "slug": "latentis" }
+      ],
+      "author": "@DNSZLSK",
+      "summary": "A Severance-inspired 'Latent Data Refinement' number-sorting mini-game played in a side pane while Claude works."
+    },
+    {
+      "items": [
+        { "name": "Claude Secrets", "slug": "claude-secrets" }
+      ],
+      "author": "@SaharCarmel",
+      "summary": "Hand Claude API keys by reference name via paste-catching and masked output so raw secrets never enter your transcript."
+    },
+    {
+      "items": [
+        { "name": "Agent Cockpit", "slug": "mortitech-cockpit" }
+      ],
+      "author": "@mortitech",
+      "summary": "Live telemetry pane tracking prompt-cache hit rates, context fill, weekly plan usage, and active subagents."
+    },
+    {
+      "items": [
+        { "name": "Claude Code Decisions", "slug": "claude-code-decisions" }
+      ],
+      "author": "@codenotary",
+      "summary": "Surfaces every silent assumption Claude and its subagents made without asking you, plus open choices awaiting your input."
+    }
+  ],
+  "ecosystemBreakouts": [
+    {
+      "name": "Atlas",
+      "slug": "atlas",
+      "stars": "821★",
+      "summary": "Visualizes any codebase as interactive nested boxes and highlights exactly which modules each Claude turn changed."
+    },
+    {
+      "name": "Icon Design",
+      "slug": "icon-design",
+      "stars": "780★",
+      "summary": "Matches your app's existing icon style or draws crisp, cohesive custom SVG icon sets from scratch."
+    },
+    {
+      "name": "Claude Code Screen Recorder",
+      "slug": "claude-code-screen-recorder",
+      "stars": "438★",
+      "summary": "Adds /record and /watch so you can record your screen with voiceover and hand the clip straight to Claude with timestamped understanding."
+    }
+  ],
+  "totalListings": 459
+}

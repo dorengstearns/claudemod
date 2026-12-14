@@ -6,7 +6,8 @@
  *   node scripts/send-newsletter.mjs --dry-run
  *   node scripts/send-newsletter.mjs --test you@example.com
  *   node scripts/send-newsletter.mjs --send
- *   node scripts/send-newsletter.mjs --issue scripts/newsletters/2026-12-07.json --test you@example.com
+ *   node scripts/send-newsletter.mjs --send --offset 0 --limit 90
+ *   node scripts/send-newsletter.mjs --issue scripts/newsletters/2026-12-14.json --test you@example.com
  */
 
 import { execSync } from 'node:child_process'
@@ -19,7 +20,7 @@ const { createClient } = require('@supabase/supabase-js')
 const { Resend } = require('resend')
 
 const SITE_URL = 'https://www.claudemod.com'
-const DEFAULT_ISSUE_PATH = 'scripts/newsletters/2026-12-07.json'
+const DEFAULT_ISSUE_PATH = 'scripts/newsletters/2026-12-14.json'
 const PLACEHOLDER_TOKEN = '00000000-0000-4000-8000-000000000000'
 
 const args = process.argv.slice(2)
@@ -31,9 +32,29 @@ const issueIdx = args.indexOf('--issue')
 const issueArg = issueIdx !== -1 ? args[issueIdx + 1] : DEFAULT_ISSUE_PATH
 const fromIdx = args.indexOf('--from')
 const fromOverride = fromIdx !== -1 ? args[fromIdx + 1] : null
+const offsetIdx = args.indexOf('--offset')
+const offsetRaw = offsetIdx !== -1 ? args[offsetIdx + 1] : null
+const limitIdx = args.indexOf('--limit')
+const limitRaw = limitIdx !== -1 ? args[limitIdx + 1] : null
 
 if (testIdx !== -1 && (!testRecipient || testRecipient.startsWith('--'))) {
   throw new Error('--test requires an email address')
+}
+
+let offset = 0
+if (offsetIdx !== -1) {
+  if (!offsetRaw || offsetRaw.startsWith('--') || !/^\d+$/.test(offsetRaw)) {
+    throw new Error('--offset requires a non-negative integer')
+  }
+  offset = Number.parseInt(offsetRaw, 10)
+}
+
+let limit = null
+if (limitIdx !== -1) {
+  if (!limitRaw || limitRaw.startsWith('--') || !/^\d+$/.test(limitRaw) || Number.parseInt(limitRaw, 10) <= 0) {
+    throw new Error('--limit requires a positive integer')
+  }
+  limit = Number.parseInt(limitRaw, 10)
 }
 
 const issuePath = path.resolve(process.cwd(), issueArg)
@@ -89,7 +110,14 @@ function modUrl(slug) {
   return `${SITE_URL}/mods/${slug}`
 }
 
+function isDailyQuotaError(err) {
+  return err?.name === 'daily_quota_exceeded' || /daily.*quota/i.test(err?.message || '')
+}
+
 function isRetryableError(err) {
+  if (isDailyQuotaError(err)) {
+    return false
+  }
   const status = err?.statusCode
   if (typeof status === 'number') {
     return status >= 500 || status === 429
@@ -130,6 +158,9 @@ function renderNewsletter(issueData, unsubscribeToken) {
   const unsubConfirmUrl = `${SITE_URL}/newsletter/unsubscribe?token=${encodeURIComponent(token)}`
   const unsubApiUrl = `${SITE_URL}/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}`
   const sp = issueData.spotlight
+  const topPicksLabel = issueData.topPicksLabel || 'Top Picks'
+  const moreModsLabel = issueData.moreModsLabel || 'Fresh From the Community Queue'
+  const breakoutsLabel = issueData.ecosystemBreakoutsLabel || 'Ecosystem Breakouts'
 
   // Plain text
   const textLines = [
@@ -144,7 +175,7 @@ function renderNewsletter(issueData, unsubscribeToken) {
     `View ${sp.name} on ClaudeMod: ${modUrl(sp.slug)}`,
     `Built a Claude Code mod? Submit it at ${SITE_URL}/submit to be considered for next week's spotlight.`,
     '',
-    '=== TOP PICKS ===',
+    `=== ${topPicksLabel.toUpperCase()} ===`,
     ...issueData.topPicks.flatMap((p) => {
       const metaParts = [p.stars, p.badge ? `${p.badge} by ${p.author}` : (p.author ? `by ${p.author}` : null)].filter(Boolean)
       const heading = metaParts.length ? `${p.name} (${metaParts.join(' · ')})` : p.name
@@ -156,7 +187,7 @@ function renderNewsletter(issueData, unsubscribeToken) {
         '',
       ]
     }),
-    '=== FRESH FROM THE COMMUNITY QUEUE ===',
+    `=== ${moreModsLabel.toUpperCase()} ===`,
     ...issueData.communityQueue.flatMap((q) => {
       const names = q.items.map((it) => it.name).join(' & ')
       const links = q.items.map((it) => `${it.name}: ${modUrl(it.slug)}`).join(' | ')
@@ -166,7 +197,7 @@ function renderNewsletter(issueData, unsubscribeToken) {
       ]
     }),
     '',
-    '=== ECOSYSTEM BREAKOUTS ===',
+    `=== ${breakoutsLabel.toUpperCase()} ===`,
     ...issueData.ecosystemBreakouts.flatMap((b) => [
       `- ${b.name} (${b.stars}) — ${b.summary}`,
       `  ${modUrl(b.slug)}`,
@@ -381,15 +412,15 @@ function renderNewsletter(issueData, unsubscribeToken) {
                   <!-- Top Picks -->
                   <div class="email-divider" style="margin-top: 26px; padding-top: 22px; border-top: 1px solid #e4e4e7;">
                     <div class="email-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #71717a; margin-bottom: 14px;">
-                      Top Picks
+                      ${escapeHtml(topPicksLabel)}
                     </div>
                     ${topPicksHtml}
                   </div>
 
-                  <!-- Fresh From the Community Queue -->
+                  <!-- More Mods / Community Queue -->
                   <div class="email-divider" style="margin-top: 26px; padding-top: 22px; border-top: 1px solid #e4e4e7;">
                     <div class="email-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #71717a; margin-bottom: 12px;">
-                      Fresh From the Community Queue
+                      ${escapeHtml(moreModsLabel)}
                     </div>
                     ${communityQueueHtml}
                   </div>
@@ -397,7 +428,7 @@ function renderNewsletter(issueData, unsubscribeToken) {
                   <!-- Ecosystem Breakouts -->
                   <div class="email-divider" style="margin-top: 26px; padding-top: 22px; border-top: 1px solid #e4e4e7;">
                     <div class="email-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #71717a; margin-bottom: 12px;">
-                      Ecosystem Breakouts
+                      ${escapeHtml(breakoutsLabel)}
                     </div>
                     ${breakoutsHtml}
                   </div>
@@ -454,19 +485,27 @@ const { data: subscribers, error: subErr } = await supabase
   .eq('status', 'active')
   .is('unsubscribed_at', null)
   .order('created_at', { ascending: true })
+  .order('id', { ascending: true })
 
 if (subErr) {
   throw new Error(`Failed to load newsletter_subscribers: ${subErr.message}`)
 }
 
-const missingTokens = (subscribers || []).filter((s) => !s.unsubscribe_token)
+const allSubscribers = subscribers || []
+const missingTokens = allSubscribers.filter((s) => !s.unsubscribe_token)
 if (missingTokens.length > 0) {
   throw new Error(`Found ${missingTokens.length} active subscriber(s) missing unsubscribe_token`)
 }
 
+const targetSubscribers =
+  limit !== null ? allSubscribers.slice(offset, offset + limit) : allSubscribers.slice(offset)
+
 console.log(`Issue loaded: ${path.relative(process.cwd(), issuePath)} (slug: ${issueSlug})`)
 console.log(`Subject (${issue.subject.length} chars): ${issue.subject}`)
-console.log(`Active subscribers ready: ${subscribers?.length ?? 0}`)
+console.log(`Active subscribers total: ${allSubscribers.length}`)
+console.log(
+  `Selected batch window: offset=${offset}, limit=${limit ?? 'none'}, count=${targetSubscribers.length}`
+)
 
 if (isDryRun) {
   const preview = renderNewsletter(issue, PLACEHOLDER_TOKEN)
@@ -517,8 +556,10 @@ if (testRecipient) {
 }
 
 if (isSend) {
-  const list = subscribers || []
-  console.log(`\nSending ClaudeMod Weekly to ${list.length} active subscriber(s) (from: ${FROM_EMAIL})...`)
+  const list = targetSubscribers
+  console.log(
+    `\nSending ClaudeMod Weekly to ${list.length} subscriber(s) in batch [offset=${offset}, total=${allSubscribers.length}] (from: ${FROM_EMAIL})...`
+  )
   let sent = 0
   let failed = 0
 
@@ -547,10 +588,18 @@ if (isSend) {
 
     if (error) {
       failed++
-      console.error(`  FAILED [${i + 1}/${list.length}] ${sub.email}:`, error)
+      const globalIdx = offset + i + 1
+      console.error(`  FAILED [${globalIdx}/${allSubscribers.length}] ${sub.email}:`, error)
+      if (isDailyQuotaError(error)) {
+        console.error(
+          `\nDaily quota exceeded. Stop immediately and resume in 24h with:\n  node scripts/send-newsletter.mjs --issue ${issueArg} --send --offset ${offset + i}`
+        )
+        process.exit(1)
+      }
     } else {
       sent++
-      console.log(`  SENT [${i + 1}/${list.length}] ${sub.email} -> id=${data?.id}`)
+      const globalIdx = offset + i + 1
+      console.log(`  SENT [${globalIdx}/${allSubscribers.length}] ${sub.email} -> id=${data?.id}`)
     }
   }
 
