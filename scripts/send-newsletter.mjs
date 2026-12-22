@@ -202,6 +202,16 @@ function renderNewsletter(issueData, unsubscribeToken) {
       `- ${b.name} (${b.stars}) — ${b.summary}`,
       `  ${modUrl(b.slug)}`,
     ]),
+    ...(issueData.securityNote
+      ? [
+          '',
+          `=== ${(issueData.securityNote.label || 'Security Update').toUpperCase()} ===`,
+          issueData.securityNote.body,
+          ...(issueData.securityNote.linkUrl
+            ? [`${issueData.securityNote.linkText || 'Learn more'}: ${issueData.securityNote.linkUrl}`]
+            : []),
+        ]
+      : []),
     ...(issueData.signOff ? ['', issueData.signOff] : []),
     '',
     '---',
@@ -343,6 +353,11 @@ function renderNewsletter(issueData, unsubscribeToken) {
           border-color: #27272a !important;
           color: #a1a1aa !important;
         }
+        .email-security-box {
+          background-color: #18181b !important;
+          border-color: #3f3f46 !important;
+          border-left-color: #10b981 !important;
+        }
       }
     </style>
   </head>
@@ -432,6 +447,26 @@ function renderNewsletter(issueData, unsubscribeToken) {
                     </div>
                     ${breakoutsHtml}
                   </div>
+
+                  ${
+                    issueData.securityNote
+                      ? `<div class="email-security-box" style="margin-top: 26px; background-color: #f4f4f5; border: 1px solid #e4e4e7; border-left: 3px solid #10b981; border-radius: 8px; padding: 14px 16px;">
+                          <div class="email-spotlight-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #047857; margin-bottom: 6px;">
+                            ${escapeHtml(issueData.securityNote.label || 'Directory Security Update')}
+                          </div>
+                          <p class="email-text" style="margin: 0; font-size: 14px; line-height: 1.55; color: #3f3f46;">
+                            ${escapeHtml(issueData.securityNote.body)}
+                          </p>
+                          ${
+                            issueData.securityNote.linkUrl
+                              ? `<div style="margin-top: 8px;">
+                                  <a class="email-link" href="${escapeHtml(issueData.securityNote.linkUrl)}" style="font-size: 13px; font-weight: 600; color: #18181b; text-decoration: underline; text-decoration-color: #10b981; text-underline-offset: 2px;">${escapeHtml(issueData.securityNote.linkText || 'Learn more')}</a>
+                                </div>`
+                              : ''
+                          }
+                        </div>`
+                      : ''
+                  }
 
                   ${
                     issueData.signOff

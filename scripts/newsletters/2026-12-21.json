@@ -105,5 +105,11 @@
       "summary": "17 scientific visualization skills for plotting data, composing multi-panel figures, and verifying colorblind accessibility."
     }
   ],
+  "securityNote": {
+    "label": "Directory Security Update",
+    "body": "Mods run with your local permissions, so every ClaudeMod listing is now pinned to the exact GitHub commit SHA we scanned — with a 1-click \"Diff since scan\" link on each page so you can audit upstream changes before updating. We also added automated checks for local credential reads (~/.claude.json, .credentials, SSH keys, .netrc), delisting 8 older mods that accessed local auth files directly and holding back any flagged repos until manually reviewed.",
+    "linkText": "How we audit mods →",
+    "linkUrl": "https://www.claudemod.com/install"
+  },
   "totalListings": 479
 }
