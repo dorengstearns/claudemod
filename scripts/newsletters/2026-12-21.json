@@ -2,7 +2,7 @@
   "dateLabel": "Dec 21, 2026",
   "subject": "ClaudeMod: Rich Replies, Glimpse & Taxi Horse",
   "preheader": "Plus Horcrux, Wavedeck, kumabeya & Blender Anything (1.9k★).",
-  "intro": "The sharpest new Claude Code mods, plugins, and skills from this week — all open source and commit-verified.",
+  "intro": "Welcome to everyone who joined recently (readership has nearly doubled over the past two weeks) — ClaudeMod just hit 480 verified listings and 40,000+ monthly developers, with 21 new community submissions, mods, and skills added this week.",
   "signOff": "Hit reply if you shipped a mod this week or want something featured next Monday — I read every reply.",
   "spotlight": {
     "sectionLabel": "This Week's Community Spotlight",
@@ -111,5 +111,5 @@
     "linkText": "How we audit mods →",
     "linkUrl": "https://www.claudemod.com/install"
   },
-  "totalListings": 479
+  "totalListings": 480
 }

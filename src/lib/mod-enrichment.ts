@@ -122,7 +122,11 @@ export function scanCodeForCapabilities(code: string): {
     labels.add('Anthropic auth handle')
     maxLevel = Math.max(maxLevel, 3)
   }
-  if (/\.claude\.json\b|\.claude\/\.credentials|\bANTHROPIC_API_KEY\b|\.ssh\/id_|aws\/credentials|\.netrc\b/i.test(stripped)) {
+  const withoutRegexLiterals = stripped.replace(
+    /(?<=[=(,:!|&?[\s\n])\/(?![/*])(?:\\.|\[(?:\\.|[^\]\r\n])*\]|[^/\\\r\n])+\/[dgimsuvy]*/g,
+    '""'
+  )
+  if (/\.claude\.json\b|\.claude\/\.credentials|\bANTHROPIC_API_KEY\b|\.ssh\/id_|aws\/credentials|\.netrc\b/i.test(withoutRegexLiterals)) {
     labels.add('Reads credentials/secrets')
     maxLevel = Math.max(maxLevel, 3)
   }
