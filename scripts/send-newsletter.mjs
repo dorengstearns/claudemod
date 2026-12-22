@@ -20,7 +20,7 @@ const { createClient } = require('@supabase/supabase-js')
 const { Resend } = require('resend')
 
 const SITE_URL = 'https://www.claudemod.com'
-const DEFAULT_ISSUE_PATH = 'scripts/newsletters/2026-12-14.json'
+const DEFAULT_ISSUE_PATH = 'scripts/newsletters/2026-12-21.json'
 const PLACEHOLDER_TOKEN = '00000000-0000-4000-8000-000000000000'
 
 const args = process.argv.slice(2)

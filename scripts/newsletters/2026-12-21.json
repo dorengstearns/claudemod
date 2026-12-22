@@ -1,0 +1,109 @@
+{
+  "dateLabel": "Dec 21, 2026",
+  "subject": "ClaudeMod: Rich Replies, Glimpse & Taxi Horse",
+  "preheader": "Plus Horcrux, Wavedeck, kumabeya & Blender Anything (1.9k★).",
+  "intro": "The sharpest new Claude Code mods, plugins, and skills from this week — all open source and commit-verified.",
+  "signOff": "Hit reply if you shipped a mod this week or want something featured next Monday — I read every reply.",
+  "spotlight": {
+    "sectionLabel": "This Week's Community Spotlight",
+    "name": "Rich Replies",
+    "slug": "rich-replies",
+    "author": "@strange-mode",
+    "imageUrl": "https://raw.githubusercontent.com/strange-mode/rich-replies/HEAD/docs/images/schema-light.png",
+    "imageAlt": "Rich Replies rendering interactive database schema diagrams and equations inline inside a Claude Code reply",
+    "summary": "Draws Graphviz and Mermaid diagrams, UML, database schemas, charts, function plots, and typeset math right inside Claude Code replies (Desktop & VS Code). Hover any drawing to inspect, export PNG, or copy its source — rendered 100% locally with zero network requests.",
+    "installCommands": [
+      "claude plugin marketplace add strange-mode/rich-replies",
+      "claude plugin install rich-replies@rich-replies"
+    ]
+  },
+  "topPicks": [
+    {
+      "name": "Glimpse",
+      "slug": "glimpse",
+      "stars": null,
+      "author": "@Rembr4ndtt",
+      "badge": "Community submission",
+      "summary": "Brings non-text media straight into the Claude Code terminal: inline images and SVGs, box-drawn Mermaid diagrams, playable audio/video cards, and a zoomable side preview for Markdown, PDFs, and code.",
+      "installCommands": [
+        "claude plugin marketplace add Rembr4ndtt/glimpse",
+        "claude plugin install glimpse@glimpse"
+      ]
+    },
+    {
+      "name": "Taxi Horse",
+      "slug": "taxi-horse",
+      "stars": "48★",
+      "author": "@felix980131",
+      "badge": null,
+      "summary": "Puts a pixel-art taxi-meter horse right beside your Claude Code spinner that gallops faster as more tokens stream.",
+      "installCommands": [
+        "claude plugin marketplace add felix980131/taxi-horse",
+        "claude plugin install taxi-horse@taxi-horse"
+      ]
+    },
+    {
+      "name": "Horcrux",
+      "slug": "horcrux",
+      "stars": "6★",
+      "author": "@karanb192",
+      "badge": null,
+      "summary": "Turns Claude Code into Tom Riddle's diary — soaking fountain-pen ink, a mysterious second hand writing replies back, and floating candles toggled with /lumos and /nox.",
+      "installCommands": [
+        "claude plugin marketplace add karanb192/horcrux",
+        "claude plugin install horcrux@horcrux"
+      ]
+    }
+  ],
+  "communityQueue": [
+    {
+      "items": [
+        { "name": "Wavedeck", "slug": "wavedeck" }
+      ],
+      "author": "@ImpGangBoss",
+      "summary": "Calm live side pane tracking context until compaction, 5-hour and 7-day quota pace, subagents on a time axis, and git status with zero network calls."
+    },
+    {
+      "items": [
+        { "name": "kumabeya", "slug": "kumabeya" }
+      ],
+      "author": "@syaffers",
+      "summary": "Maku, a pixel-art developer bear in an Edo room above your prompt, cooks during shell commands, reads during file lookups, and types alongside edits."
+    },
+    {
+      "items": [
+        { "name": "Loadken", "slug": "loadken" }
+      ],
+      "author": "@System32-0101",
+      "summary": "Stack-aware skill router (npx loadken@alpha) that loads only the skills and docs matching your project's installed versions and current prompt."
+    },
+    {
+      "items": [
+        { "name": "Prompt History", "slug": "prompt-history" }
+      ],
+      "author": "@yizhishang",
+      "summary": "Docked right-side history pane listing every prompt in your active session so one click scrolls the chat straight back to that turn."
+    }
+  ],
+  "ecosystemBreakouts": [
+    {
+      "name": "Blender Anything",
+      "slug": "blender-anything",
+      "stars": "1.9k★",
+      "summary": "Film a room or object on your phone and reconstruct it in Blender at true physical scale with labeled measurements."
+    },
+    {
+      "name": "PaperDraw",
+      "slug": "paperdraw",
+      "stars": "1.1k★",
+      "summary": "Agentic harness and skill for drawing publication-grade research paper figures and tables with Claude Code."
+    },
+    {
+      "name": "Iris",
+      "slug": "iris",
+      "stars": "242★",
+      "summary": "17 scientific visualization skills for plotting data, composing multi-panel figures, and verifying colorblind accessibility."
+    }
+  ],
+  "totalListings": 479
+}
