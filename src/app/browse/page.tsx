@@ -9,6 +9,7 @@ import { ModGrid } from '@/components/mods/ModGrid'
 import { ModCardSkeleton } from '@/components/mods/ModCardSkeleton'
 import { NewsletterCapture } from '@/components/newsletter/NewsletterCapture'
 import { NativeSponsorSlot } from '@/components/sponsor/NativeSponsorSlot'
+import { SponsorPreviewGate } from '@/components/sponsor/SponsorPreviewGate'
 import { getActiveNativeSponsor } from '@/lib/sponsors'
 import { Button } from '@/components/ui/button'
 import {
@@ -278,10 +279,14 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
         </Suspense>
       </div>
 
-      {activeSponsor && (
+      {activeSponsor ? (
         <div className="mb-6">
           <NativeSponsorSlot sponsor={activeSponsor} placement="browse" />
         </div>
+      ) : (
+        <Suspense fallback={null}>
+          <SponsorPreviewGate hasActiveServerSponsor={false} wrapperClassName="mb-6" />
+        </Suspense>
       )}
 
       {/* Results */}

@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { ArrowRight } from 'lucide-react'
 import { HeroSearchBar } from '@/components/home/HeroSearchBar'
@@ -5,6 +6,7 @@ import { HomeModTabs } from '@/components/home/HomeModTabs'
 import { ModCard } from '@/components/mods/ModCard'
 import { NewsletterCapture } from '@/components/newsletter/NewsletterCapture'
 import { NativeSponsorSlot } from '@/components/sponsor/NativeSponsorSlot'
+import { SponsorPreviewGate } from '@/components/sponsor/SponsorPreviewGate'
 import { getActiveNativeSponsor } from '@/lib/sponsors'
 import {
   getAnthropicMods,
@@ -92,10 +94,14 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {activeSponsor && (
+        {activeSponsor ? (
           <div className="mb-5">
             <NativeSponsorSlot sponsor={activeSponsor} placement="home" />
           </div>
+        ) : (
+          <Suspense fallback={null}>
+            <SponsorPreviewGate hasActiveServerSponsor={false} wrapperClassName="mb-5" />
+          </Suspense>
         )}
 
         {/* Live Directory Grid */}

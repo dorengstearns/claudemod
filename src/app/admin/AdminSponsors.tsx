@@ -137,8 +137,26 @@ export function AdminSponsors({ clicks }: { clicks: SponsorClickRow[] }) {
 
             {/* Card Preview */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span className="font-medium">Live card preview</span>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted-foreground">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <span className="font-medium">Live card preview</span>
+                  <a
+                    href={`/?preview_sponsor=${booking.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-2"
+                  >
+                    Preview on Homepage ↗
+                  </a>
+                  <a
+                    href={`/browse?preview_sponsor=${booking.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-2"
+                  >
+                    Preview on /browse ↗
+                  </a>
+                </div>
                 <span className="font-mono text-[11px]">
                   Clicks from this preview log as admin_preview and do not count toward campaign total
                 </span>
