@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
@@ -15,6 +15,7 @@ interface HomeModTabsProps {
   modSubcategoryCounts: Record<string, number>
   recentMods: Mod[]
   topMods: Mod[]
+  sponsorSlot?: ReactNode
 }
 
 export function HomeModTabs({
@@ -23,6 +24,7 @@ export function HomeModTabs({
   modSubcategoryCounts,
   recentMods,
   topMods,
+  sponsorSlot,
 }: HomeModTabsProps) {
   const [activeTab, setActiveTab] = useState('mods')
 
@@ -96,7 +98,7 @@ export function HomeModTabs({
           {/* Plain typographic sub-category navigation rail (no decorative capsules) */}
           <nav
             aria-label="Mod subcategories"
-            className="flex items-center gap-x-4 gap-y-1.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-1 mb-6"
+            className="flex items-center gap-x-4 gap-y-1.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-1 mb-5"
           >
             {MOD_SUBCATEGORIES.map((sc) => {
               const count = modSubcategoryCounts[sc.value] ?? 0
@@ -117,6 +119,8 @@ export function HomeModTabs({
             })}
           </nav>
 
+          {sponsorSlot}
+
           <UnfurlFeed
             viewMoreLabel={`Show more Claude Mods (${totalClaudeModsCount} total)`}
             browseAllHref="/browse?category=mod"
@@ -128,6 +132,7 @@ export function HomeModTabs({
 
         {/* Tab 2: Recently Added */}
         <TabsContent value="recent" className="mt-0 focus-visible:outline-none pt-2">
+          {sponsorSlot}
           <UnfurlFeed
             viewMoreLabel="Show more recent additions"
             browseAllHref="/browse?sort=newest"
@@ -139,6 +144,7 @@ export function HomeModTabs({
 
         {/* Tab 3: Top Rated */}
         <TabsContent value="top" className="mt-0 focus-visible:outline-none pt-2">
+          {sponsorSlot}
           <UnfurlFeed
             viewMoreLabel="Show more top mods"
             browseAllHref="/browse"

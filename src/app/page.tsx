@@ -68,6 +68,15 @@ export default async function HomePage() {
   const totalClaudeModsCount = categoryCounts['mod'] ?? claudeMods.length
   const formattedLastUpdated = formatUpdatedDate(lastUpdatedAt)
   const activeSponsor = getActiveNativeSponsor()
+  const sponsorSlot = activeSponsor ? (
+    <div className="mb-5">
+      <NativeSponsorSlot sponsor={activeSponsor} placement="home" />
+    </div>
+  ) : (
+    <Suspense fallback={null}>
+      <SponsorPreviewGate hasActiveServerSponsor={false} wrapperClassName="mb-5" />
+    </Suspense>
+  )
 
   return (
     <>
@@ -94,16 +103,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {activeSponsor ? (
-          <div className="mb-5">
-            <NativeSponsorSlot sponsor={activeSponsor} placement="home" />
-          </div>
-        ) : (
-          <Suspense fallback={null}>
-            <SponsorPreviewGate hasActiveServerSponsor={false} wrapperClassName="mb-5" />
-          </Suspense>
-        )}
-
         {/* Live Directory Grid */}
         <HomeModTabs
           claudeMods={claudeMods}
@@ -111,6 +110,7 @@ export default async function HomePage() {
           modSubcategoryCounts={modSubcategoryCounts}
           recentMods={recentMods}
           topMods={topMods}
+          sponsorSlot={sponsorSlot}
         />
 
         {/* Official Anthropic Reference Mods */}
