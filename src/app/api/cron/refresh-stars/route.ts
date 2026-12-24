@@ -46,9 +46,9 @@ export async function GET(request: Request) {
     )
   }
 
-  if (updated > 0) {
-    revalidatePath('/')
-  }
+  // Always refresh `/` and `/browse` so scheduled native sponsors turn on/off at 03:00 UTC boundaries
+  revalidatePath('/')
+  revalidatePath('/browse')
 
   return NextResponse.json({ updated, total: mods.length })
 }

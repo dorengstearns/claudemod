@@ -8,6 +8,8 @@ import { CategoryNav } from '@/components/browse/CategoryNav'
 import { ModGrid } from '@/components/mods/ModGrid'
 import { ModCardSkeleton } from '@/components/mods/ModCardSkeleton'
 import { NewsletterCapture } from '@/components/newsletter/NewsletterCapture'
+import { NativeSponsorSlot } from '@/components/sponsor/NativeSponsorSlot'
+import { getActiveNativeSponsor } from '@/lib/sponsors'
 import { Button } from '@/components/ui/button'
 import {
   searchMods,
@@ -181,6 +183,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
   const baseParams = { q, category, sub, permission, surface, sort: sort === 'stars' ? undefined : sort }
   const totalModsCount = categoryCounts['mod'] ?? 0
   const totalAllCount = Object.values(categoryCounts).reduce((a, b) => a + b, 0)
+  const activeSponsor = getActiveNativeSponsor()
 
   return (
     <>
@@ -274,6 +277,12 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           />
         </Suspense>
       </div>
+
+      {activeSponsor && (
+        <div className="mb-6">
+          <NativeSponsorSlot sponsor={activeSponsor} placement="browse" />
+        </div>
+      )}
 
       {/* Results */}
       <Suspense

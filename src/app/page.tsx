@@ -4,6 +4,8 @@ import { HeroSearchBar } from '@/components/home/HeroSearchBar'
 import { HomeModTabs } from '@/components/home/HomeModTabs'
 import { ModCard } from '@/components/mods/ModCard'
 import { NewsletterCapture } from '@/components/newsletter/NewsletterCapture'
+import { NativeSponsorSlot } from '@/components/sponsor/NativeSponsorSlot'
+import { getActiveNativeSponsor } from '@/lib/sponsors'
 import {
   getAnthropicMods,
   getOfficialMods,
@@ -63,6 +65,7 @@ export default async function HomePage() {
 
   const totalClaudeModsCount = categoryCounts['mod'] ?? claudeMods.length
   const formattedLastUpdated = formatUpdatedDate(lastUpdatedAt)
+  const activeSponsor = getActiveNativeSponsor()
 
   return (
     <>
@@ -88,6 +91,12 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {activeSponsor && (
+          <div className="mb-5">
+            <NativeSponsorSlot sponsor={activeSponsor} placement="home" />
+          </div>
+        )}
 
         {/* Live Directory Grid */}
         <HomeModTabs

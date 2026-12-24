@@ -3,12 +3,13 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { AdminDashboard } from './AdminDashboard'
 import type { SubscriberRow } from './AdminSubscribers'
+import type { SponsorClickRow } from './AdminSponsors'
 
 export const dynamic = 'force-dynamic'
 
 async function loadAdminData() {
   const admin = createAdminClient()
-  const [{ data: pending }, { data: subscribers }] = await Promise.all([
+  const [{ data: pending }, { data: subscribers }, { data: sponsorClicks }] = await Promise.all([
     admin
       .from('mods')
       .select('id, name, description, category, github_url, author_github, created_at')
@@ -19,6 +20,11 @@ async function loadAdminData() {
       .select('id, email, source, status, created_at, unsubscribed_at')
       .order('created_at', { ascending: false })
       .limit(1000),
+    admin
+      .from('sponsor_clicks')
+      .select('id, sponsor_slug, placement, visitor_hash, is_bot, created_at')
+      .order('created_at', { ascending: false })
+      .limit(5000),
   ])
 
   const subscriberList = (subscribers ?? []) as SubscriberRow[]
@@ -30,6 +36,7 @@ async function loadAdminData() {
   return {
     pending: pending ?? [],
     subscriberList,
+    sponsorClicks: (sponsorClicks ?? []) as SponsorClickRow[],
     recent7dCount,
   }
 }
@@ -42,7 +49,7 @@ export default async function AdminPage() {
     redirect('/')
   }
 
-  const { pending, subscriberList, recent7dCount } = await loadAdminData()
+  const { pending, subscriberList, sponsorClicks, recent7dCount } = await loadAdminData()
   const activeCount = subscriberList.filter((s) => s.status === 'active').length
 
   return (
@@ -56,6 +63,7 @@ export default async function AdminPage() {
       <AdminDashboard
         mods={pending}
         subscribers={subscriberList}
+        sponsorClicks={sponsorClicks}
         recent7dCount={recent7dCount}
       />
     </div>
