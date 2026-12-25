@@ -9,7 +9,7 @@ export const revalidate = 86400
 export const metadata: Metadata = {
   title: 'Sponsor ClaudeMod',
   description:
-    'Reach 36,000+ developers (130k+ monthly pageviews) building with Claude Code. Native ad-blocker-proof placements and Founding Sponsor rates starting at $49/issue and $149/mo.',
+    'Reach 44,000+ developers (155k+ monthly pageviews) building with Claude Code. Native ad-blocker-proof placements and Founding Sponsor rates starting at $49/issue and $149/mo.',
   alternates: {
     canonical: '/sponsor',
   },
@@ -69,23 +69,23 @@ export default async function SponsorPage() {
       >
         <div className="p-5">
           <div className="text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] tabular-nums text-foreground">
-            130,000+
+            155,000+
           </div>
           <div className="text-xs text-muted-foreground mt-1">
-            Monthly pageviews · 36,000+ unique devs (3.6 pages/visit)
+            Monthly pageviews · 44,000+ unique devs (3.5 pages/visit)
           </div>
         </div>
         <div className="p-5">
           <div className="text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] text-foreground">
-            #2 on Google
+            #1 on Google
           </div>
           <div className="text-xs text-muted-foreground mt-1">
-            Right below Anthropic&apos;s docs for &ldquo;claude mods&rdquo;
+            Above Anthropic&apos;s own docs for &ldquo;claude mods&rdquo;
           </div>
         </div>
         <div className="p-5">
           <div className="text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] tabular-nums text-foreground">
-            {totalCount > 0 ? `${totalCount}+` : '440+'}
+            {totalCount > 0 ? `${totalCount}+` : '480+'}
           </div>
           <div className="text-xs text-muted-foreground mt-1">
             Curated listings{claudeModsCount > 0 ? ` (${claudeModsCount} Claude Mods)` : ''}
@@ -134,9 +134,9 @@ export default async function SponsorPage() {
             </div>
 
             <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-              Exclusive 1-of-1 static HTML card across the homepage (35k/mo) and{' '}
-              <code className="text-xs font-mono bg-muted px-1 py-0.5 rounded">/browse</code> (33k/mo) —
-              ~68k monthly impressions, never rotated.
+              Exclusive 1-of-1 static HTML card across the homepage (34k/mo) and{' '}
+              <code className="text-xs font-mono bg-muted px-1 py-0.5 rounded">/browse</code> (37k/mo) —
+              ~71k monthly impressions, never rotated.
             </p>
 
             <ul className="space-y-2 text-xs text-muted-foreground mb-6 flex-1">
