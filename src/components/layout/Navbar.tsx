@@ -42,7 +42,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
-      <div className="container mx-auto flex h-14 sm:h-15 max-w-6xl items-center gap-1 sm:gap-2.5 px-3 sm:px-4">
+      <div className="container mx-auto flex h-14 sm:h-15 max-w-6xl items-center gap-1 sm:gap-2 lg:gap-2.5 px-3 sm:px-4">
         {/* Mobile navigation menu (< md) */}
         <div className="md:hidden shrink-0">
           <DropdownMenu>
@@ -113,14 +113,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav links (md+) */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 ml-4 shrink-0">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5 lg:gap-1 ml-1.5 lg:ml-4 shrink-0">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               prefetch={false}
               className={cn(
-                'px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70',
+                'px-2 lg:px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70',
                 pathname === link.href
                   ? 'text-foreground bg-accent/80'
                   : 'text-muted-foreground hover:text-foreground'
@@ -134,7 +134,7 @@ export function Navbar() {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70 text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-center gap-1 px-2 lg:px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70 text-muted-foreground hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>Categories</span>
                 <ChevronDown className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
@@ -162,7 +162,7 @@ export function Navbar() {
             href="/sponsor"
             prefetch={false}
             className={cn(
-              'px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70',
+              'px-2 lg:px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70',
               pathname === '/sponsor'
                 ? 'text-foreground bg-accent/80'
                 : 'text-muted-foreground hover:text-foreground'
@@ -207,7 +207,8 @@ export function Navbar() {
               variant="outline"
               size="sm"
               label="Sign in"
-              className="h-8 w-8 p-0 sm:h-9 sm:w-auto sm:px-3"
+              className="h-8 w-8 p-0 sm:h-9 sm:w-auto sm:px-3 md:w-9 md:px-0 lg:w-auto lg:px-3"
+              labelClassName="hidden sm:inline md:hidden lg:inline"
             />
           )
         )}

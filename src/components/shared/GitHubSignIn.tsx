@@ -12,6 +12,7 @@ interface GitHubSignInProps {
   size?: 'default' | 'sm' | 'lg' | 'icon'
   label?: string
   className?: string
+  labelClassName?: string
 }
 
 export function GitHubSignIn({
@@ -20,6 +21,7 @@ export function GitHubSignIn({
   size = 'default',
   label = 'Sign in with GitHub',
   className,
+  labelClassName,
 }: GitHubSignInProps) {
   const handleSignIn = async () => {
     const supabase = createClient()
@@ -39,7 +41,7 @@ export function GitHubSignIn({
       aria-label={label}
     >
       <GitHubIcon className="h-4 w-4 shrink-0" />
-      <span className="hidden sm:inline">{label}</span>
+      <span className={labelClassName ?? 'hidden sm:inline'}>{label}</span>
     </Button>
   )
 }
