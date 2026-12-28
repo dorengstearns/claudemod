@@ -1,7 +1,12 @@
 import { ExternalLink, MousePointerClick, Users } from 'lucide-react'
 import { NativeSponsorSlot } from '@/components/sponsor/NativeSponsorSlot'
 import { Badge } from '@/components/ui/badge'
-import { getBookingStatus, HOUSE_SLOT_VARIANTS, NATIVE_SPONSOR_BOOKINGS } from '@/lib/sponsors'
+import {
+  getBookingStatus,
+  HOUSE_SLOT_VARIANTS,
+  NATIVE_SPONSOR_BOOKINGS,
+  SPONSOR_PREVIEW_DRAFTS,
+} from '@/lib/sponsors'
 
 export type SponsorClickRow = {
   id: string
@@ -292,6 +297,52 @@ export function AdminSponsors({ clicks }: { clicks: SponsorClickRow[] }) {
           </div>
         )
       }))}
+
+      {SPONSOR_PREVIEW_DRAFTS.length > 0 && (
+        <div className="rounded-xl border border-border/70 bg-card p-5 space-y-4 shadow-xs">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-base font-semibold text-foreground">Prospect Preview Links</h2>
+              <Badge variant="outline" className="bg-muted text-muted-foreground border-border/70">
+                Draft only
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Shareable mockup links via <code className="font-mono">?preview_sponsor=&lt;slug&gt;</code>. Never
+              shown to regular visitors and excluded from campaign click counts.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {SPONSOR_PREVIEW_DRAFTS.map((draft) => (
+              <div key={draft.slug} className="space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-foreground">{draft.name}</span>
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <a
+                      href={`/?preview_sponsor=${draft.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-2"
+                    >
+                      Preview on Homepage ↗
+                    </a>
+                    <a
+                      href={`/browse?preview_sponsor=${draft.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-2"
+                    >
+                      Preview on /browse ↗
+                    </a>
+                  </div>
+                </div>
+                <NativeSponsorSlot sponsor={draft} placement="admin_preview" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

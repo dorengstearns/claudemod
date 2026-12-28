@@ -1,4 +1,4 @@
-export interface NativeSponsorBooking {
+export interface NativeSponsorCreative {
   slug: string
   name: string
   monogram: string
@@ -6,6 +6,9 @@ export interface NativeSponsorBooking {
   copy: string
   ctaLabel: string
   targetUrl: string
+}
+
+export interface NativeSponsorBooking extends NativeSponsorCreative {
   startsAt: string
   endsAt: string
   dateRangeLabel: string
@@ -30,6 +33,18 @@ export const NATIVE_SPONSOR_BOOKINGS: NativeSponsorBooking[] = [
   },
 ]
 
+export const SPONSOR_PREVIEW_DRAFTS: NativeSponsorCreative[] = [
+  {
+    slug: 'ngrok',
+    name: 'ngrok',
+    monogram: 'ng',
+    domainLabel: 'ngrok.com/mcp',
+    copy: 'Run ngrok setup ai-agents to wire tunnels, webhook verification, MCP gateways, and isolated sandbox endpoints straight into Claude Code.',
+    ctaLabel: 'Get started',
+    targetUrl: 'https://ngrok.com/mcp?utm_source=claudemod',
+  },
+]
+
 export function getActiveNativeSponsor(now: Date = new Date()): NativeSponsorBooking | null {
   const ts = now.getTime()
   return (
@@ -41,9 +56,13 @@ export function getActiveNativeSponsor(now: Date = new Date()): NativeSponsorBoo
   )
 }
 
-export function getSponsorBySlug(slug: string): NativeSponsorBooking | null {
+export function getSponsorBySlug(slug: string): NativeSponsorCreative | null {
   const normalized = slug.trim().toLowerCase()
-  return NATIVE_SPONSOR_BOOKINGS.find((b) => b.slug.toLowerCase() === normalized) ?? null
+  return (
+    [...NATIVE_SPONSOR_BOOKINGS, ...SPONSOR_PREVIEW_DRAFTS].find(
+      (b) => b.slug.toLowerCase() === normalized
+    ) ?? null
+  )
 }
 
 export function getBookingStatus(

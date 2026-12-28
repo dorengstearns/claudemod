@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react'
-import type { NativeSponsorBooking } from '@/lib/sponsors'
+import type { NativeSponsorCreative } from '@/lib/sponsors'
 import { cn } from '@/lib/utils'
 
 interface NativeSponsorSlotProps {
-  sponsor: NativeSponsorBooking | null
+  sponsor: NativeSponsorCreative | null
   placement: 'home' | 'browse' | 'admin_preview'
   className?: string
 }
