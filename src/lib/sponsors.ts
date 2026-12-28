@@ -57,3 +57,32 @@ export function getBookingStatus(
   if (ts >= end) return 'completed'
   return 'live'
 }
+
+export interface HouseSlotVariantConfig {
+  slug: 'house-tone-a' | 'house-tone-b'
+  variant: 'a' | 'b'
+  utmContent: 'tone_a' | 'tone_b'
+  label: string
+}
+
+export const HOUSE_SLOT_VARIANTS: Record<'a' | 'b', HouseSlotVariantConfig> = {
+  a: {
+    slug: 'house-tone-a',
+    variant: 'a',
+    utmContent: 'tone_a',
+    label: 'Tone A — Direct price ("From $199/wk →")',
+  },
+  b: {
+    slug: 'house-tone-b',
+    variant: 'b',
+    utmContent: 'tone_b',
+    label: 'Tone B — Scarcity ("Open slot · See founding rates →")',
+  },
+}
+
+export function getHouseSlotBySlug(slug: string): HouseSlotVariantConfig | null {
+  const normalized = slug.trim().toLowerCase()
+  return (
+    Object.values(HOUSE_SLOT_VARIANTS).find((v) => v.slug === normalized) ?? null
+  )
+}

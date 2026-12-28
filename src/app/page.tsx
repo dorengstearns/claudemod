@@ -73,8 +73,17 @@ export default async function HomePage() {
       <NativeSponsorSlot sponsor={activeSponsor} placement="home" />
     </div>
   ) : (
-    <Suspense fallback={null}>
-      <SponsorPreviewGate hasActiveServerSponsor={false} wrapperClassName="mb-5" />
+    <Suspense
+      fallback={
+        <div className="mb-5">
+          <div
+            className="min-h-[42px] rounded-lg border border-dashed border-border/50 bg-muted/15"
+            aria-hidden="true"
+          />
+        </div>
+      }
+    >
+      <SponsorPreviewGate hasActiveServerSponsor={false} placement="home" wrapperClassName="mb-5" />
     </Suspense>
   )
 

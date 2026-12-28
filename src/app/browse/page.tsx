@@ -284,8 +284,17 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           <NativeSponsorSlot sponsor={activeSponsor} placement="browse" />
         </div>
       ) : (
-        <Suspense fallback={null}>
-          <SponsorPreviewGate hasActiveServerSponsor={false} wrapperClassName="mb-6" />
+        <Suspense
+          fallback={
+            <div className="mb-6">
+              <div
+                className="min-h-[42px] rounded-lg border border-dashed border-border/50 bg-muted/15"
+                aria-hidden="true"
+              />
+            </div>
+          }
+        >
+          <SponsorPreviewGate hasActiveServerSponsor={false} placement="browse" wrapperClassName="mb-6" />
         </Suspense>
       )}
 

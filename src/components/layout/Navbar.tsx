@@ -157,6 +157,19 @@ export function Navbar() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <Link
+            href="/sponsor"
+            prefetch={false}
+            className={cn(
+              'px-3 py-1.5 text-sm font-medium rounded-md transition-colors hover:bg-accent/70',
+              pathname === '/sponsor'
+                ? 'text-foreground bg-accent/80'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            Sponsor
+          </Link>
         </nav>
 
         {/* Spacer */}

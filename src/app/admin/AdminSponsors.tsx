@@ -1,7 +1,7 @@
 import { ExternalLink, MousePointerClick, Users } from 'lucide-react'
 import { NativeSponsorSlot } from '@/components/sponsor/NativeSponsorSlot'
 import { Badge } from '@/components/ui/badge'
-import { getBookingStatus, NATIVE_SPONSOR_BOOKINGS } from '@/lib/sponsors'
+import { getBookingStatus, HOUSE_SLOT_VARIANTS, NATIVE_SPONSOR_BOOKINGS } from '@/lib/sponsors'
 
 export type SponsorClickRow = {
   id: string
@@ -30,17 +30,131 @@ const STATUS_BADGE = {
 export function AdminSponsors({ clicks }: { clicks: SponsorClickRow[] }) {
   const now = new Date()
 
-  if (NATIVE_SPONSOR_BOOKINGS.length === 0) {
-    return (
-      <div className="rounded-xl border border-border/60 bg-card px-6 py-12 text-center">
-        <p className="text-sm text-muted-foreground">No native sponsor bookings yet.</p>
-      </div>
+  const houseStats = (['a', 'b'] as const).map((variantKey) => {
+    const config = HOUSE_SLOT_VARIANTS[variantKey]
+    const allVariantClicks = clicks.filter((c) => c.sponsor_slug === config.slug)
+    const liveVariantClicks = allVariantClicks.filter(
+      (c) => !c.is_bot && c.placement !== 'admin_preview'
     )
-  }
+    const uniqueHashes = new Set(
+      liveVariantClicks.map((c) => c.visitor_hash).filter((h): h is string => Boolean(h))
+    )
+    return {
+      config,
+      uniqueCount: uniqueHashes.size,
+      totalCount: liveVariantClicks.length,
+      homeCount: liveVariantClicks.filter((c) => c.placement === 'home').length,
+      browseCount: liveVariantClicks.filter((c) => c.placement === 'browse').length,
+      excludedPreviewCount: allVariantClicks.filter((c) => c.placement === 'admin_preview').length,
+    }
+  })
+
+  const totalUniqueHouseClickers = houseStats.reduce((sum, s) => sum + s.uniqueCount, 0)
 
   return (
     <div className="space-y-6">
-      {NATIVE_SPONSOR_BOOKINGS.map((booking) => {
+      {/* House Slot A/B Test Scoreboard */}
+      <div className="rounded-xl border border-border/70 bg-card p-5 space-y-4 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-base font-semibold text-foreground">
+                House Slot A/B Test (50/50 split)
+              </h2>
+              <Badge
+                variant="outline"
+                className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25"
+              >
+                Unbooked slot
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Shown on <code className="font-mono">/</code> and{' '}
+              <code className="font-mono">/browse</code> whenever no paid sponsor is active. Sticky
+              50/50 assignment via <code className="font-mono">localStorage</code>; preview clicks
+              log as <code className="font-mono">admin_preview</code> and are excluded.
+            </p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0 text-xs">
+            <a
+              href="/?preview_house=a"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-2 whitespace-nowrap"
+            >
+              Preview Tone A ↗
+            </a>
+            <a
+              href="/?preview_house=b"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-2 whitespace-nowrap"
+            >
+              Preview Tone B ↗
+            </a>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {houseStats.map((stat) => {
+            const sharePct =
+              totalUniqueHouseClickers > 0
+                ? Math.round((stat.uniqueCount / totalUniqueHouseClickers) * 100)
+                : null
+            return (
+              <div
+                key={stat.config.slug}
+                className="rounded-lg border border-border/60 bg-background/50 p-4 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-foreground">{stat.config.label}</span>
+                  {sharePct !== null && (
+                    <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
+                      {sharePct}% share
+                    </span>
+                  )}
+                </div>
+                <div className="grid grid-cols-3 gap-2 pt-1 border-t border-border/50 text-xs">
+                  <div>
+                    <div className="text-muted-foreground">Unique</div>
+                    <div className="text-xl font-semibold tabular-nums text-foreground">
+                      {stat.uniqueCount.toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-muted-foreground">Clicks</div>
+                    <div className="text-xl font-semibold tabular-nums text-foreground">
+                      {stat.totalCount.toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-muted-foreground">Split</div>
+                    <div className="mt-1 tabular-nums text-foreground">
+                      <span className="font-semibold">{stat.homeCount}</span>{' '}
+                      <span className="text-muted-foreground">H</span> ·{' '}
+                      <span className="font-semibold">{stat.browseCount}</span>{' '}
+                      <span className="text-muted-foreground">B</span>
+                    </div>
+                  </div>
+                </div>
+                {stat.excludedPreviewCount > 0 && (
+                  <div className="text-[11px] text-muted-foreground">
+                    Excluded: {stat.excludedPreviewCount} preview click
+                    {stat.excludedPreviewCount === 1 ? '' : 's'}
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
+      {NATIVE_SPONSOR_BOOKINGS.length === 0 ? (
+        <div className="rounded-xl border border-border/60 bg-card px-6 py-12 text-center">
+          <p className="text-sm text-muted-foreground">No native sponsor bookings yet.</p>
+        </div>
+      ) : (
+        NATIVE_SPONSOR_BOOKINGS.map((booking) => {
         const status = getBookingStatus(booking, now)
         const badge = STATUS_BADGE[status]
         const startMs = Date.parse(booking.startsAt)
@@ -177,7 +291,7 @@ export function AdminSponsors({ clicks }: { clicks: SponsorClickRow[] }) {
             </div>
           </div>
         )
-      })}
+      }))}
     </div>
   )
 }

@@ -2,7 +2,7 @@ import crypto from 'node:crypto'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import { getSponsorBySlug } from '@/lib/sponsors'
+import { getHouseSlotBySlug, getSponsorBySlug } from '@/lib/sponsors'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,16 +40,28 @@ export async function GET(
 ) {
   const { slug } = await params
   const sponsor = getSponsorBySlug(slug)
-  if (!sponsor) {
+  const houseSlot = sponsor ? null : getHouseSlotBySlug(slug)
+  if (!sponsor && !houseSlot) {
     return redirectWithHeaders(new URL('/', request.url))
-  }
-
-  if (isPrefetchRequest(request)) {
-    return redirectWithHeaders(sponsor.targetUrl)
   }
 
   const rawFrom = request.nextUrl.searchParams.get('from')?.trim().toLowerCase() ?? ''
   const placement = ALLOWED_PLACEMENTS.has(rawFrom) ? rawFrom : 'site'
+
+  const targetUrl = sponsor
+    ? sponsor.targetUrl
+    : (() => {
+        const u = new URL('/sponsor', request.url)
+        u.searchParams.set('utm_source', 'house_slot')
+        u.searchParams.set('utm_campaign', placement)
+        u.searchParams.set('utm_content', houseSlot!.utmContent)
+        return u
+      })()
+
+  if (isPrefetchRequest(request)) {
+    return redirectWithHeaders(targetUrl)
+  }
+
   const ua = request.headers.get('user-agent')?.trim() ?? ''
   const isBot = !ua || BOT_UA_RE.test(ua)
   const ip = getClientIp(request)
@@ -63,7 +75,7 @@ export async function GET(
   try {
     const supabase = createServiceClient()
     const { error } = await supabase.from('sponsor_clicks').insert({
-      sponsor_slug: sponsor.slug,
+      sponsor_slug: sponsor ? sponsor.slug : houseSlot!.slug,
       placement,
       visitor_hash: visitorHash,
       is_bot: isBot,
@@ -77,5 +89,5 @@ export async function GET(
     console.error('[go] click log failed:', err)
   }
 
-  return redirectWithHeaders(sponsor.targetUrl)
+  return redirectWithHeaders(targetUrl)
 }
