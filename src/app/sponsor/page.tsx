@@ -85,7 +85,7 @@ export default async function SponsorPage() {
         </div>
         <div className="p-5">
           <div className="text-2xl sm:text-[1.75rem] font-semibold tracking-[-0.02em] tabular-nums text-foreground">
-            {totalCount > 0 ? `${totalCount}+` : '480+'}
+            {totalCount > 0 ? `${totalCount}+` : '500+'}
           </div>
           <div className="text-xs text-muted-foreground mt-1">
             Curated listings{claudeModsCount > 0 ? ` (${claudeModsCount} Claude Mods)` : ''}

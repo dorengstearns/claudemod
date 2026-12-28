@@ -1,0 +1,116 @@
+{
+  "dateLabel": "Dec 28, 2026",
+  "subject": "ClaudeMod: Orchestrator Runners, ASCII Scenes & Busy Clawd",
+  "preheader": "Plus Peacock for Claude, Hivemind, ngrok Skills & Adapty Paywall Expert (1.3k★).",
+  "intro": "ClaudeMod crossed two milestones over the holidays: 505 verified listings in the directory (25 added this week) and #1 on Google for \"claude mods\" — welcome to the 58 new readers who joined since last Monday (+44% week-over-week).",
+  "signOff": "Hit reply if you shipped a mod this week or want something featured next Monday — I read every reply.",
+  "spotlight": {
+    "sectionLabel": "This Week's Community Spotlight",
+    "name": "Orchestrator Runners",
+    "slug": "orchestrator-runners",
+    "author": "@emilioCode",
+    "imageUrl": "https://raw.githubusercontent.com/emilioCode/orchestrator-runners/HEAD/docs/demo-en.gif",
+    "imageAlt": "Orchestrator Runners running parallel Claude Code subagents in isolated git worktrees with live token and cost telemetry",
+    "summary": "Splits a task across parallel Claude Code subagents (/runners 3 <task>), each in its own git worktree, with a live panel above the prompt tracking every runner's progress, model, effort, tokens, elapsed time, and estimated cost — plus a click-to-inspect line-by-line file diff.",
+    "installCommands": [
+      "claude plugin marketplace add emilioCode/orchestrator-runners",
+      "claude plugin install orchestrator-runners@orchestrator-runners"
+    ]
+  },
+  "topPicks": [
+    {
+      "name": "ASCII Scenes",
+      "slug": "ascii-scenes",
+      "stars": null,
+      "author": "@marceloabreudev",
+      "badge": "Community submission",
+      "summary": "Ten live text-drawn animated backdrops for the Claude Code desktop app — from a cursor-tracking spider and koi pond to a black hole, neon city, and T. rex — that react to clicks, tool calls, errors, subagents, and context load (/scene).",
+      "installCommands": [
+        "claude plugin marketplace add lawbsterdev/ascii-scenes",
+        "claude plugin install ascii-scenes@lawbster"
+      ]
+    },
+    {
+      "name": "Busy Clawd",
+      "slug": "busy-clawd",
+      "stars": "644★",
+      "author": "@samyin999",
+      "badge": null,
+      "summary": "Stands a small animated Clawd on top of Claude Code's message box (desktop and terminal) who acts out thinking, editing files, running commands, tossing paper planes to subagents, and celebrating.",
+      "installCommands": [
+        "claude plugin marketplace add samyin999/busy-clawd",
+        "claude plugin install busy-clawd@busy-clawd"
+      ]
+    },
+    {
+      "name": "Peacock for Claude",
+      "slug": "peacock-claude",
+      "stars": null,
+      "author": "@johnpapa",
+      "badge": null,
+      "summary": "From the creator of VS Code Peacock: assigns every project a distinct color, icon, and live activity indicator so you can tell parallel Claude Code sessions apart at a glance.",
+      "installCommands": [
+        "claude plugin marketplace add johnpapa/peacock-claude",
+        "claude plugin install peacock@peacock-claude"
+      ]
+    }
+  ],
+  "communityQueue": [
+    {
+      "items": [
+        { "name": "Hivemind", "slug": "hivemind" }
+      ],
+      "author": "@TheSaltisHere",
+      "summary": "Live desktop side panel for active agents, cost, and context fullness paired with 16 light/dark chat styles and an interactive pixel pet."
+    },
+    {
+      "items": [
+        { "name": "imux-tool-fold", "slug": "imux-tool-fold" }
+      ],
+      "author": "@izerui",
+      "summary": "Folds every terminal tool call into a single compact status line with live spinner, exit status, duration, and +/- diff counts."
+    },
+    {
+      "items": [
+        { "name": "Core Caffe", "slug": "core-caffe" }
+      ],
+      "author": "@EmirYilmaz1",
+      "summary": "Cozy café backdrop behind your chat where Claude and its subagents sit as guests so one glance tells you who is working and who is waiting."
+    },
+    {
+      "items": [
+        { "name": "Sidetrack", "slug": "sidetrack" },
+        { "name": "Swatchbook", "slug": "swatchbook" }
+      ],
+      "author": "@divisionseven",
+      "summary": "VS Code-style Git source control beside your Claude chat, plus a 40-palette theme deck for the Claude desktop app."
+    }
+  ],
+  "ecosystemBreakouts": [
+    {
+      "name": "Adapty Paywall Expert",
+      "slug": "paywall-expert",
+      "stars": "1.3k★",
+      "summary": "Subscription pricing and paywall experiment skill that models cohort conversion and revenue impact to recommend ship, hold, or roll back."
+    },
+    {
+      "name": "Arcade MCP",
+      "slug": "arcade-mcp",
+      "stars": "1.1k★",
+      "summary": "Authenticated MCP runtime and tool SDK giving Claude Code user-scoped OAuth access to Gmail, Slack, GitHub, Linear, and custom tools."
+    },
+    {
+      "name": "not-just-x",
+      "slug": "not-just-x",
+      "stars": "633★",
+      "summary": "Anti-slop humanizer skill (English, Indonesian & Mandarin) that strips machine-made writing habits while keeping every fact intact."
+    },
+    {
+      "name": "ngrok Skills",
+      "slug": "ngrok-skills",
+      "stars": "28★",
+      "summary": "Official ngrok skills and `ngrok setup ai-agents` workflow for tunnels, edge webhook verification, authenticated MCP gateways, and sandbox endpoints."
+    }
+  ],
+  "totalListings": 505
+}
