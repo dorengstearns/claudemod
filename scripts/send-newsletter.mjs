@@ -197,7 +197,6 @@ function renderNewsletter(issueData, unsubscribeToken, options = {}) {
           '=== SPONSORED ===',
           `${sponsor.name} [Sponsored]`,
           sponsor.body,
-          ...(sponsor.displayUrl ? [`Repository: ${sponsor.displayUrl}`] : []),
           `${sponsor.ctaLabel || 'Link'}: ${sponsorHref}`,
         ]
       : []),
