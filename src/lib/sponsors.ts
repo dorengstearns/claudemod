@@ -43,6 +43,15 @@ export const SPONSOR_PREVIEW_DRAFTS: NativeSponsorCreative[] = [
     ctaLabel: 'Get started',
     targetUrl: 'https://ngrok.com/mcp?utm_source=claudemod',
   },
+  {
+    slug: 'example-repo',
+    name: 'anthropics/claude-code',
+    monogram: 'CC',
+    domainLabel: 'github.com/anthropics/claude-code',
+    copy: 'Agentic coding tool that lives in your terminal, understands your codebase, and helps you ship faster through natural language commands.',
+    ctaLabel: 'View on GitHub',
+    targetUrl: 'https://github.com/anthropics/claude-code',
+  },
 ]
 
 export function getActiveNativeSponsor(now: Date = new Date()): NativeSponsorBooking | null {

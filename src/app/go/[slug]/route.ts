@@ -6,7 +6,14 @@ import { getHouseSlotBySlug, getSponsorBySlug } from '@/lib/sponsors'
 
 export const dynamic = 'force-dynamic'
 
-const ALLOWED_PLACEMENTS = new Set(['home', 'browse', 'admin_preview'])
+const ALLOWED_PLACEMENTS = new Set(['home', 'browse', 'admin_preview', 'digest'])
+const DIGEST_ISSUE_RE = /^digest-\d{4}-\d{2}-\d{2}$/
+
+function resolvePlacement(rawFrom: string): string {
+  if (ALLOWED_PLACEMENTS.has(rawFrom)) return rawFrom
+  if (DIGEST_ISSUE_RE.test(rawFrom)) return rawFrom
+  return 'site'
+}
 const BOT_UA_RE =
   /bot|crawler|spider|slurp|curl|wget|python-requests|go-http-client|headless|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|whatsapp|telegrambot/i
 
@@ -46,7 +53,9 @@ export async function GET(
   }
 
   const rawFrom = request.nextUrl.searchParams.get('from')?.trim().toLowerCase() ?? ''
-  const placement = ALLOWED_PLACEMENTS.has(rawFrom) ? rawFrom : 'site'
+  const placement = resolvePlacement(rawFrom)
+  const isNonCountingPreview =
+    placement === 'admin_preview' || request.nextUrl.searchParams.get('preview') === '1'
 
   const targetUrl = sponsor
     ? sponsor.targetUrl
@@ -58,7 +67,7 @@ export async function GET(
         return u
       })()
 
-  if (isPrefetchRequest(request)) {
+  if (isPrefetchRequest(request) || isNonCountingPreview) {
     return redirectWithHeaders(targetUrl)
   }
 

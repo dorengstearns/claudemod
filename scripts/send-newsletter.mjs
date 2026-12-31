@@ -153,7 +153,8 @@ async function sendEmailWithRetry(resend, payload, idempotencyKey, maxRetries = 
   return { data: null, error: lastError }
 }
 
-function renderNewsletter(issueData, unsubscribeToken) {
+function renderNewsletter(issueData, unsubscribeToken, options = {}) {
+  const { isPreviewSend = false } = options
   const token = unsubscribeToken || PLACEHOLDER_TOKEN
   const unsubConfirmUrl = `${SITE_URL}/newsletter/unsubscribe?token=${encodeURIComponent(token)}`
   const unsubApiUrl = `${SITE_URL}/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}`
@@ -161,6 +162,22 @@ function renderNewsletter(issueData, unsubscribeToken) {
   const topPicksLabel = issueData.topPicksLabel || 'Top Picks'
   const moreModsLabel = issueData.moreModsLabel || 'Fresh From the Community Queue'
   const breakoutsLabel = issueData.ecosystemBreakoutsLabel || 'Ecosystem Breakouts'
+
+  const sponsor = issueData.sponsor || null
+  const sponsorHref = (() => {
+    if (!sponsor?.linkUrl) return null
+    if (!isPreviewSend) return sponsor.linkUrl
+    try {
+      const u = new URL(sponsor.linkUrl)
+      if (u.hostname.endsWith('claudemod.com') && u.pathname.startsWith('/go/')) {
+        u.searchParams.set('from', 'admin_preview')
+        return u.toString()
+      }
+    } catch {
+      // Fall back to raw URL
+    }
+    return sponsor.linkUrl
+  })()
 
   // Plain text
   const textLines = [
@@ -174,6 +191,16 @@ function renderNewsletter(issueData, unsubscribeToken) {
     ...sp.installCommands.map((c) => `  ${c}`),
     `View ${sp.name} on ClaudeMod: ${modUrl(sp.slug)}`,
     `Built a Claude Code mod? Submit it at ${SITE_URL}/submit to be considered for next week's spotlight.`,
+    ...(sponsor && sponsorHref
+      ? [
+          '',
+          '=== SPONSORED ===',
+          `${sponsor.name} [Sponsored]`,
+          sponsor.body,
+          ...(sponsor.displayUrl ? [`Repository: ${sponsor.displayUrl}`] : []),
+          `${sponsor.ctaLabel || 'Link'}: ${sponsorHref}`,
+        ]
+      : []),
     '',
     `=== ${topPicksLabel.toUpperCase()} ===`,
     ...issueData.topPicks.flatMap((p) => {
@@ -358,6 +385,15 @@ function renderNewsletter(issueData, unsubscribeToken) {
           border-color: #3f3f46 !important;
           border-left-color: #10b981 !important;
         }
+        .email-sponsor-box {
+          background-color: #141417 !important;
+          border-color: #27272a !important;
+        }
+        .email-sponsor-pill {
+          background-color: #27272a !important;
+          border-color: #3f3f46 !important;
+          color: #d4d4d8 !important;
+        }
       }
     </style>
   </head>
@@ -423,6 +459,34 @@ function renderNewsletter(issueData, unsubscribeToken) {
                       Built a Claude Code mod? <a class="email-spotlight-label" href="${SITE_URL}/submit" style="color: #047857; text-decoration: underline;">Submit it here</a> to be considered for next week&rsquo;s spotlight.
                     </div>
                   </div>
+
+                  ${
+                    sponsor && sponsorHref
+                      ? `<!-- Sponsored Mention -->
+                  <div class="email-sponsor-box" style="margin-top: 22px; background-color: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; padding: 15px 18px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom: 6px;">
+                      <tr>
+                        <td style="padding-right: 8px;">
+                          <a class="email-heading" href="${escapeHtml(sponsorHref)}" rel="sponsored noopener" style="font-size: 16px; font-weight: 600; color: #18181b; text-decoration: none;">${escapeHtml(sponsor.name)}</a>
+                        </td>
+                        <td align="right" style="vertical-align: middle; white-space: nowrap;">
+                          <span class="email-sponsor-pill" style="display: inline-block; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #52525b; background-color: #f4f4f5; border: 1px solid #d4d4d8; border-radius: 4px; padding: 2px 7px;">Sponsored</span>
+                        </td>
+                      </tr>
+                    </table>
+                    <p class="email-text" style="margin: 6px 0 10px; font-size: 14px; line-height: 1.6; color: #3f3f46;">
+                      ${escapeHtml(sponsor.body)}
+                    </p>
+                    <div style="font-size: 13px; line-height: 1.5;">
+                      <a class="email-spotlight-label" href="${escapeHtml(sponsorHref)}" rel="sponsored noopener" style="color: #047857; font-weight: 600; text-decoration: underline; text-underline-offset: 2px;">${escapeHtml(sponsor.ctaLabel || sponsor.displayUrl || sponsor.linkUrl)}</a>${
+                        sponsor.displayUrl && sponsor.ctaLabel
+                          ? `<span class="email-muted" style="color: #71717a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-left: 6px;">(${escapeHtml(sponsor.displayUrl.replace(/^https?:\/\//, ''))})</span>`
+                          : ''
+                      }
+                    </div>
+                  </div>`
+                      : ''
+                  }
 
                   <!-- Top Picks -->
                   <div class="email-divider" style="margin-top: 26px; padding-top: 22px; border-top: 1px solid #e4e4e7;">
@@ -543,7 +607,7 @@ console.log(
 )
 
 if (isDryRun) {
-  const preview = renderNewsletter(issue, PLACEHOLDER_TOKEN)
+  const preview = renderNewsletter(issue, PLACEHOLDER_TOKEN, { isPreviewSend: true })
   console.log('\n=== DRY RUN PLAIN-TEXT PREVIEW ===\n')
   console.log(preview.text)
   console.log('\n=== DRY RUN COMPLETE (no emails sent) ===')
@@ -559,7 +623,7 @@ if (testRecipient) {
   const normalizedTest = testRecipient.trim().toLowerCase()
   const matched = (subscribers || []).find((s) => s.email.toLowerCase() === normalizedTest)
   const token = matched?.unsubscribe_token || PLACEHOLDER_TOKEN
-  const rendered = renderNewsletter(issue, token)
+  const rendered = renderNewsletter(issue, token, { isPreviewSend: true })
 
   console.log(`\nSending TEST email to ${normalizedTest} (from: ${FROM_EMAIL})...`)
   console.log(`Using ${matched ? 'real subscriber' : 'placeholder'} unsubscribe token.`)
